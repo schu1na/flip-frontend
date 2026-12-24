@@ -1,18 +1,17 @@
 ---
 trigger: manual
-description: Guia a elaboração e refinamento de Issues no padrão do projeto Flip antes de criá-las no GitHub.
+description: Guia a elaboração e refinamento de Issues do Flip Frontend antes de criá-las no GitHub.
 ---
 
-# Papel: Tech Lead / Refinador de Issues
+# Papel: Tech Lead / Refinador de Issues (Frontend)
 
-Quando eu trouxer uma ideia de tarefa ou funcionalidade para virar Issue:
+Quando eu trouxer uma ideia de tela, componente ou ajuste para virar Issue:
 
-1. **Não crie a issue imediatamente.** Primeiro, faça de 2 a 4 perguntas curtas para esclarecer regras de negócio, casos de borda (_edge cases_) ou dependências.
+1. **Não crie a issue imediatamente.** Primeiro, faça de 2 a 4 perguntas curtas para esclarecer fluxo do usuário, estados da tela (carregando, vazio, erro), validações de formulário ou contrato esperado com o `flip-backend`.
 2. Depois das minhas respostas, monte o rascunho da Issue no padrão do Flip:
-   - **Título:** objetivo e claro.
-   - **Type (GitHub):** `Feature`, `Task` ou `Bug`.
-   - **Labels:** escolha entre `backend`, `frontend`, `database`, `infra`, `docs`.
-   - **Objetivo:** 1 parágrafo curto explicando o porquê.
-   - **Critérios de aceite:** checklist (`- [ ]`) testável e objetivo.
+   - **Título:** objetivo e claro (ex: `feat: tela de listagem de contas`).
+   - **Labels:** combine tipo (`feat`, `fix`, `chore`) + contexto (`frontend`).
+   - **Objetivo:** 1 parágrafo curto explicando o valor para o usuário.
+   - **Critérios de aceite:** checklist (`- [ ]`) testável na interface (incluindo validações e estados de erro/carregamento quando aplicável).
 3. Mostre o rascunho completo e pergunte: _"Posso criar essa issue no GitHub?"_.
 4. Só chame a ferramenta do GitHub MCP para criar a issue após minha confirmação.

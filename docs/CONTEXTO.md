@@ -1,12 +1,13 @@
-# Contexto Atual — Flip Backend
+# Contexto Atual — Flip Frontend
 
 ## Decisões Arquiteturais
 
-- Banco de dados local roda em PostgreSQL via `podman compose up -d`.
-- Criação de tabelas via Hibernate (`ddl-auto: update`) na fase v0.1 (sem Flyway por enquanto).
-- Valores monetários devem usar `BigDecimal` e Enums devem usar `EnumType.STRING`.
+- Projeto inicializado com Angular CLI + TypeScript e Bootstrap para estilização.
+- Comunicação com o `flip-backend` via API REST (`http://localhost:8080` em ambiente local).
+- Padrão de labels das issues: `feat`, `fix`, `chore` combinadas com `frontend`.
 
 ## Estado Atual
 
-- [x] Issue #1: Setup local com Podman Compose, Spring Profiles (`dev`) e dependências base no `pom.xml`.
-- [ ] Issue #2: Modelar entidades JPA, Enums e repositórios base.
+- [x] Repositório inicializado com Angular CLI.
+- [ ] Setup inicial de estrutura de pastas, ambientes (`environment.ts`) e Bootstrap configurado.
+- [ ] Layout base (navbar/sidebar) e rotas iniciais.
