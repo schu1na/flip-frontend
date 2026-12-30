@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: var(--flip-sidebar-bg);
+  flex-shrink: 0;
+  --bs-offcanvas-width: 240px;
+}
+
+.nav-link {
+  color: inherit;
+  border-radius: 0.5rem;
+
+  &:hover {
+    background-color: var(--flip-sidebar-hover-bg);
+  }
+
+  &.active {
+    background-color: var(--flip-sidebar-active-bg);
+    color: var(--flip-sidebar-active-color);
+    font-weight: 600;
+  }
+}
+
+.titulo {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--flip-sidebar-active-color);
+}
+
+.header-aside {
+  flex-shrink: 0;
+  --bs-offcanvas-width: 240px;
+}

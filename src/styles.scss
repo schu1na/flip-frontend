@@ -1,0 +1,106 @@
+// 1. Bootstrap 5.3 customizado (Tema Claro + Tema Escuro nativo via data-bs-theme)
+@use 'bootstrap/scss/bootstrap' with (
+  // Base da paleta
+  $green: #15803d,
+  $teal: #10b981,
+  $red: #dc2626,
+
+  // Papéis semânticos
+  $primary: #0d7a52,
+  $secondary: #52665e,
+  $success: #15803d,
+  $danger: #dc2626,
+  $warning: #d97706,
+  $info: #0284c7,
+  $light: #f3f7f5,
+  $dark: #141518,
+
+  // Superfícies e textos — Tema Claro
+  $body-bg: #f6f9f7,
+  $body-color: #13221c,
+  $body-secondary-bg: #eaf1ed,
+  $body-tertiary-bg: #eff5f2,
+  $border-color: #d7e3dc,
+
+  // Superfícies e textos — Tema Escuro em Grafite Neutro ([data-bs-theme="dark"])
+  $body-bg-dark: #141518,
+  $body-color-dark: #ededef,
+  $body-secondary-bg-dark: #1c1e22,
+  $body-tertiary-bg-dark: #24272c,
+  $border-color-dark: #2b2e35,
+  $primary-text-emphasis-dark: #34d399,
+  $danger-text-emphasis-dark: #f87171,
+  $link-color-dark: #34d399,
+
+  // Bordas e botões modernos
+  $border-radius: 0.5rem,
+  $border-radius-sm: 0.375rem,
+  $border-radius-lg: 0.75rem,
+  $btn-font-weight: 500,
+  $btn-disabled-opacity: 1,
+  $enable-dark-mode: true
+);
+
+// 2. Bootstrap Icons
+@use 'bootstrap-icons/font/bootstrap-icons' with (
+  $bootstrap-icons-font-dir: 'bootstrap-icons/font/fonts'
+);
+
+// 3. Tokens do Flip (3 camadas de superfície + sidebar + estados inativos)
+:root,
+[data-bs-theme='light'] {
+  --flip-green-dark: #064e3b;
+  --flip-green-base: #0d7a52;
+  --flip-green-light: #34d399;
+  --flip-green-soft: #dcfce7;
+
+  --flip-surface: #ffffff;
+  --flip-sidebar-bg: #ffffff;
+  --flip-sidebar-hover-bg: #f1f6f3;
+  --flip-sidebar-active-bg: #e6f5ee;
+  --flip-sidebar-active-color: #064e3b;
+  --flip-sidebar-active-indicator: #0d7a52;
+
+  --flip-btn-disabled-bg: #dfe7e3;
+  --flip-btn-disabled-color: #7d9188;
+  --flip-btn-disabled-border: #cfd9d4;
+}
+
+[data-bs-theme='dark'] {
+  --flip-green-dark: #065f46;
+  --flip-green-base: #10b981;
+  --flip-green-light: #34d399;
+  --flip-green-soft: rgba(52, 211, 153, 0.12);
+
+  // 3 camadas em Grafite Neutro: Sidebar (#0f1012) -> Fundo (#141518) -> Card (#1c1e22)
+  --flip-surface: #1c1e22;
+  --flip-sidebar-bg: #0f1012;
+  --flip-sidebar-hover-bg: #181a1f;
+  --flip-sidebar-active-bg: #22252b;
+  --flip-sidebar-active-color: #34d399;
+  --flip-sidebar-active-indicator: #10b981;
+
+  --flip-btn-disabled-bg: #26282e;
+  --flip-btn-disabled-color: #6b707b;
+  --flip-btn-disabled-border: #31343c;
+}
+
+// 4. Cards e Offcanvas acompanhando as camadas do tema ativo
+.card {
+  --bs-card-bg: var(--flip-surface);
+}
+
+.offcanvas {
+  --bs-offcanvas-bg: var(--flip-sidebar-bg);
+}
+
+// 5. Estado inativo (disabled) neutro para botões sólidos e outline
+.btn:not(.btn-link) {
+  --bs-btn-disabled-bg: var(--flip-btn-disabled-bg);
+  --bs-btn-disabled-color: var(--flip-btn-disabled-color);
+  --bs-btn-disabled-border-color: var(--flip-btn-disabled-border);
+}
+
+.btn[class*='btn-outline-'] {
+  --bs-btn-disabled-bg: transparent;
+}
