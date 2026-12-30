@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { ProblemDetail } from '../models/ProblemDetail';
+import { ProblemDetail } from '../models/problem-detail';
 import { errorInterceptor } from './error-interceptor';
 
 describe('errorInterceptor', () => {
@@ -50,23 +50,20 @@ describe('errorInterceptor', () => {
     expect(receivedError?.error).toEqual(problem);
   });
 
-  it('should complete without throwing on network error (status 0)', () => {
-    let completed = false;
-    let errored = false;
+  it('should log connection error and rethrow on network error (status 0)', () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    let receivedError: HttpErrorResponse | undefined;
 
     http.get('/api/contas').subscribe({
-      error: () => {
-        errored = true;
-      },
-      complete: () => {
-        completed = true;
+      error: (err: HttpErrorResponse) => {
+        receivedError = err;
       },
     });
 
     const req = httpMock.expectOne('/api/contas');
     req.error(new ProgressEvent('error'));
 
-    expect(completed).toBe(true);
-    expect(errored).toBe(false);
+    expect(consoleSpy).toHaveBeenCalledWith('Não foi possível conectar ao servidor');
+    expect(receivedError?.status).toBe(0);
   });
 });
