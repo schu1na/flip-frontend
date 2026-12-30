@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { ItemMenu } from '../models/ItemMenu';
+import { ItemMenu } from '../models/item-menu';
 
 @Component({
   selector: 'app-layout',
