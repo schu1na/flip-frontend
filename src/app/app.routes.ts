@@ -3,12 +3,18 @@ import { Dashboard } from './features/dashboard/dashboard';
 import { Tags } from './features/tags/tags';
 import { Contas } from './features/contas/contas';
 import { Transacoes } from './features/transacoes/transacoes';
+import { Layout } from './core/layout/layout';
 
 export const routes: Routes = [
   {
     path: '',
-    component: Dashboard,
+    component: Layout,
     children: [
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full',
+      },
       {
         path: 'dashboard',
         component: Dashboard,
