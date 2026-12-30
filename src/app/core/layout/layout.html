@@ -18,9 +18,10 @@
     [class.show]="painelAberto()"
   >
     <div class="d-flex align-items-center justify-content-between mb-3">
-      <a routerLink="/dashboard" class="nav-link titulo">Flip</a>
+      <a routerLink="/dashboard" class="nav-link titulo" (click)="fecharPainel()">Flip</a>
       <button
         class="btn-close d-md-none"
+        type="button"
         aria-label="Fechar menu"
         (click)="fecharPainel()"
       ></button>
