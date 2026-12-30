@@ -6,7 +6,8 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 0) {
-        return EMPTY;
+        console.error('Não foi possível conectar ao servidor');
+        return throwError(() => error);
       }
 
       const problem = error.error as ProblemDetail | null;
