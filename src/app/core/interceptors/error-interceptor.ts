@@ -1,5 +1,5 @@
 import { HttpErrorResponse, type HttpInterceptorFn } from '@angular/common/http';
-import { catchError, EMPTY, throwError } from 'rxjs';
+import { catchError, throwError } from 'rxjs';
 import { ProblemDetail } from '../models/ProblemDetail';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
