@@ -1,1 +1,49 @@
-<p>layout works!</p>,
+<div class="d-flex flex-column flex-md-row min-vh-100">
+  <header
+    class="d-md-none d-flex align-items-center justify-content-between px-3 py-3 border-bottom"
+  >
+    <a routerLink="/dashboard" class="nav-link titulo">Flip</a>
+    <button
+      class="btn btn-outline-secondary"
+      type="button"
+      aria-label="Abrir Menu"
+      (click)="alternarPainel()"
+    >
+      <i class="bi bi-list"></i>
+    </button>
+  </header>
+
+  <aside
+    class="sidebar border-end p-3 flex-column offcanvas-md offcanvas-start"
+    [class.show]="painelAberto()"
+  >
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <a routerLink="/dashboard" class="nav-link titulo">Flip</a>
+      <button
+        class="btn-close d-md-none"
+        aria-label="Fechar menu"
+        (click)="fecharPainel()"
+      ></button>
+    </div>
+
+    <nav class="nav flex-column gap-1">
+      @for (itemMenu of menu; track itemMenu.route) {
+        <a
+          class="nav-link d-flex align-items-center gap-2"
+          routerLink="/{{ itemMenu.route }}"
+          routerLinkActive="active"
+          (click)="fecharPainel()"
+          ><i class="bi {{ itemMenu.icon }}" aria-hidden="true"></i>{{ itemMenu.label }}</a
+        >
+      }
+    </nav>
+  </aside>
+
+  @if (painelAberto()) {
+    <div class="offcanvas-backdrop fade show d-md-none" (click)="fecharPainel()"></div>
+  }
+
+  <main class="flex-grow-1 p-3 p-md-4">
+    <router-outlet></router-outlet>
+  </main>
+</div>
